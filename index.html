@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section class="intro">
+  <p class="eyebrow">Un espacio para compartir</p>
+  <h1>{{ site.title | escape }}</h1>
+  <p>{{ site.description | escape }}</p>
+</section>
+
+<section class="entries" aria-labelledby="entradas-titulo">
+  <div class="section-heading">
+    <h2 id="entradas-titulo">Entradas recientes</h2>
+  </div>
+  {% for post in site.posts %}
+    <article class="entry">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      </div>
+      <a class="entry-arrow" href="{{ post.url | relative_url }}" aria-label="Leer {{ post.title | escape }}">→</a>
+    </article>
+  {% else %}
+    <p>Aún no hay entradas. ¡Vuelve pronto!</p>
+  {% endfor %}
+</section>

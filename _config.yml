@@ -1,0 +1,12 @@
+title: Mi blog
+description: Ideas, aprendizajes y proyectos.
+lang: es
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
